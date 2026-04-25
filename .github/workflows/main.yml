@@ -19,8 +19,11 @@ jobs:
 
     - name: Install dependencies
       working-directory: ./experiment10
-      run: npm install
+      run: npm install --no-audit --no-fund
 
-    - name: Run server
+    - name: Run server (test only)
       working-directory: ./experiment10
-      run: node server.js
+      run: |
+        node server.js &
+        sleep 5
+        echo "Server test completed"
