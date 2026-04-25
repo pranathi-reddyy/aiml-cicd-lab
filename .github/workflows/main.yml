@@ -2,14 +2,14 @@ name: Node.js CI/CD Pipeline
 
 on:
   push:
-    branches: [ main ]
+    branches: [ "main" ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout Code
+    - name: Checkout code
       uses: actions/checkout@v3
 
     - name: Setup Node.js
@@ -17,8 +17,10 @@ jobs:
       with:
         node-version: '18'
 
-    - name: Install Dependencies
+    - name: Install dependencies
+      working-directory: ./experiment10
       run: npm install
 
-    - name: Run Application Check
-      run: node -e "console.log('Build Successful')"
+    - name: Run server
+      working-directory: ./experiment10
+      run: node server.js
